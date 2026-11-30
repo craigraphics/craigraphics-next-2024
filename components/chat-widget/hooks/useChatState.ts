@@ -1,20 +1,20 @@
 'use client';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 export const useChatState = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const openChat = () => {
+  const openChat = useCallback(() => {
     setIsOpen(true);
-  };
+  }, []);
 
-  const closeChat = () => {
+  const closeChat = useCallback(() => {
     setIsOpen(false);
-  };
+  }, []);
 
-  const toggleChat = () => {
+  const toggleChat = useCallback(() => {
     setIsOpen(prev => !prev);
-  };
+  }, []);
 
   return {
     isOpen,

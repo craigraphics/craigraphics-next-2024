@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -11,40 +11,48 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const themeListeners = new Set<() => void>();
+
+function subscribeTheme(listener: () => void) {
+  themeListeners.add(listener);
+  return () => {
+    themeListeners.delete(listener);
+  };
+}
+
+function getClientTheme(): Theme {
+  if (document.documentElement.classList.contains('dark')) return 'dark';
+  if (document.documentElement.classList.contains('light')) return 'light';
+  try {
+    const stored = localStorage.getItem('theme');
+    if (stored === 'dark' || stored === 'light') return stored;
+  } catch {
+    // Ignore storage access errors in restricted browsing modes
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getServerTheme(): Theme {
+  return 'light';
+}
+
+function applyTheme(next: Theme) {
+  document.documentElement.classList.remove('light', 'dark');
+  document.documentElement.classList.add(next);
+  try {
+    localStorage.setItem('theme', next);
+  } catch {
+    // Ignore storage access errors in restricted browsing modes
+  }
+  themeListeners.forEach(listener => listener());
+}
+
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>('light');
-  const initialized = useRef(false);
-
-  useEffect(() => {
-    // Prefer the class already on <html> (set by the inline script before
-    // paint, and preserved across client navigations) so a remount — e.g.
-    // when switching locale — restores the active theme rather than the
-    // 'light' default.
-    const domTheme = document.documentElement.classList.contains('dark')
-      ? 'dark'
-      : document.documentElement.classList.contains('light')
-        ? 'light'
-        : null;
-    const stored = localStorage.getItem('theme') as Theme | null;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setTheme(domTheme || stored || (prefersDark ? 'dark' : 'light'));
-  }, []);
-
-  useEffect(() => {
-    // Skip the first run: it fires with the 'light' default before the
-    // effect above has restored the real theme, and would otherwise clobber
-    // the persisted value in localStorage.
-    if (!initialized.current) {
-      initialized.current = true;
-      return;
-    }
-    localStorage.setItem('theme', theme);
-    document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.classList.add(theme);
-  }, [theme]);
+  const theme = useSyncExternalStore(subscribeTheme, getClientTheme, getServerTheme);
 
   const toggleTheme = useCallback(() => {
-    setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
+    const current = getClientTheme();
+    applyTheme(current === 'light' ? 'dark' : 'light');
   }, []);
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);

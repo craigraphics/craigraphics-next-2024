@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { cn } from '@/lib/utils';
 import { SCENARIOS } from './scenarios';
 import { Focus, Lang, PromiseSlot } from './types';
@@ -55,16 +55,18 @@ const UI = {
   },
 } as const;
 
+function subscribeReducedMotion(callback: () => void) {
+  const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+  query.addEventListener('change', callback);
+  return () => query.removeEventListener('change', callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(query.matches);
-    const onChange = () => setReduced(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-  return reduced;
+  return useSyncExternalStore(subscribeReducedMotion, getReducedMotionSnapshot, () => false);
 }
 
 const TONES = {
@@ -197,12 +199,14 @@ export default function RuntimeMachine({ scenario, lang = 'en' }: Props) {
   );
 
   useEffect(() => {
-    if (!playing) return;
-    if (index >= total - 1) {
-      setPlaying(false);
-      return;
-    }
-    const id = window.setTimeout(() => setIndex((i) => Math.min(total - 1, i + 1)), 1600);
+    if (!playing || index >= total - 1) return;
+    const id = window.setTimeout(() => {
+      const next = Math.min(total - 1, index + 1);
+      setIndex(next);
+      if (next >= total - 1) {
+        setPlaying(false);
+      }
+    }, 1600);
     return () => window.clearTimeout(id);
   }, [playing, index, total]);
 

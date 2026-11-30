@@ -80,7 +80,7 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({ post }) => {
           <div className="text-sm uppercase tracking-wide">{post.category}</div>
         </div>
       </header>
-      <main>
+      <div>
         <section className="container mx-auto max-w-screen-lg px-4">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center">
@@ -105,7 +105,7 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({ post }) => {
             <MDXRemote source={post.content} components={components} />
           </div>
         </section>
-      </main>
+      </div>
       <hr className="border-t-1 border-primary border-dashed mt-14 mb-14" />
 
       {post.tags && post.tags.length > 0 && (
