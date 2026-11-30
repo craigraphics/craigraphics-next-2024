@@ -29,7 +29,7 @@ const ProjectShowcase = () => {
         {apps.map((project: ProjectData) => (
           <Card
             key={project.title}
-            className="w-full bg-transparent border-muted shadow-md shadow-black:20 dark:shadow-black:80 overflow-hidden mb-14"
+            className="w-full bg-transparent border-muted shadow-md shadow-black/20 dark:shadow-black/80 overflow-hidden mb-14"
           >
             <CardContent className="p-0">
               <div className="flex flex-col lg:flex-row">

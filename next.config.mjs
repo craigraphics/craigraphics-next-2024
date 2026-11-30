@@ -1,18 +1,10 @@
 import createNextIntlPlugin from 'next-intl/plugin';
-import createMDX from '@next/mdx';
 
 const withNextIntl = createNextIntlPlugin();
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: [],
-    rehypePlugins: [],
-  },
-});
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
+  pageExtensions: ['js', 'jsx', 'ts', 'tsx'],
   compiler: {
     // Remove console.log in production
     removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
@@ -28,5 +20,4 @@ const nextConfig = {
   },
 };
 
-// Wrap the existing config with both withNextIntl and withMDX
-export default withNextIntl(withMDX(nextConfig));
+export default withNextIntl(nextConfig);

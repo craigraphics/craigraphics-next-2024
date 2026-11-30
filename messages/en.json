@@ -96,7 +96,8 @@
   "blog": {
     "title": "Blog articles & tutorials",
     "description": "I write about web development, design, and other tech-related topics. Here are some of my latest articles.",
-    "readMore": "Read More"
+    "readMore": "Read More",
+    "noPosts": "No blog posts available yet."
   },
   "work": {
     "title": "Work experience",

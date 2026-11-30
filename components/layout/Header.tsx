@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { usePathname } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import ThemeToggle from '../ThemeToggle';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Sheet, SheetDescription, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
@@ -16,22 +15,21 @@ import Link from '@/components/ui/NavLink';
 
 const NavItems = ({ closeMenu }: { closeMenu?: () => void }) => {
   const t = useTranslations('common');
-  const locale = useLocale();
   return (
     <>
-      <Link href={`/${locale}/`} onClick={closeMenu}>
+      <Link href="/" onClick={closeMenu}>
         {t('home')}
       </Link>
       <Separator orientation="vertical" className="bg-muted h-5 hidden md:block" />
-      <Link href={`/${locale}/work`} onClick={closeMenu}>
+      <Link href="/work" onClick={closeMenu}>
         {t('projects')}
       </Link>
       <Separator orientation="vertical" className="bg-muted h-5 hidden md:block" />
-      <Link href={`/${locale}/blog`} onClick={closeMenu}>
+      <Link href="/blog" onClick={closeMenu}>
         {t('blog')}
       </Link>
       <Separator orientation="vertical" className="bg-muted h-5 hidden md:block" />
-      <Link href={`/${locale}/contact`} onClick={closeMenu}>
+      <Link href="/contact" onClick={closeMenu}>
         {t('contact')}
       </Link>
     </>
@@ -48,23 +46,7 @@ const Header = () => {
   const lastScrollYRef = useRef(0);
 
   const changeLanguage = (newLocale: string) => {
-    // Persist the choice. With localePrefix: 'as-needed', next-intl's
-    // middleware redirects an unprefixed path (e.g. "/blog") to the locale
-    // stored in the NEXT_LOCALE cookie. Without updating it, switching back
-    // to English bounces straight back to "/es/blog".
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; samesite=lax`;
-
-    // Strip an existing locale prefix only if one is present. English URLs
-    // have no prefix, so we can't blindly slice the first segment (that
-    // turned "/blog" into "/esog").
-    const segments = (pathname || '/').split('/');
-    if (segments[1] === 'en' || segments[1] === 'es') {
-      segments.splice(1, 1);
-    }
-    const rest = segments.join('/') || '/';
-    // Default locale (en) is unprefixed; other locales get a prefix.
-    const target = newLocale === 'en' ? rest : `/${newLocale}${rest === '/' ? '' : rest}`;
-    router.push(target);
+    router.replace(pathname || '/', { locale: newLocale as 'en' | 'es' });
   };
 
   const rafIdRef = useRef<number | null>(null);
@@ -109,7 +91,7 @@ const Header = () => {
 
           <div className="flex items-center space-x-4">
             <ThemeToggle />
-            <Select onValueChange={changeLanguage} defaultValue={locale}>
+            <Select onValueChange={changeLanguage} value={locale}>
               <SelectTrigger className="w-[80px] bg-background border-primary border" aria-label={t('selectLanguage')}>
                 <SelectValue placeholder="Lang" />
               </SelectTrigger>

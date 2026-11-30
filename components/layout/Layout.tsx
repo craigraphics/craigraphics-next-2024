@@ -1,7 +1,6 @@
 import dynamic from 'next/dynamic';
 import Header from './Header';
 import Footer from './Footer';
-import ClientProvider from '../ClientProvider';
 import { Toaster } from '@/components/ui/toaster';
 
 const ChatWidget = dynamic(() => import('../ChatWidget'));
@@ -23,11 +22,7 @@ const Layout = ({ children, showChat = true }: LayoutProps) => {
       </a>
       <Header />
       <main id="main-content" className="flex-grow container mx-auto px-6 py-8">{children}</main>
-      {showChat && (
-        <ClientProvider>
-          <ChatWidget />
-        </ClientProvider>
-      )}
+      {showChat && <ChatWidget />}
       <Toaster />
       <Footer />
     </div>

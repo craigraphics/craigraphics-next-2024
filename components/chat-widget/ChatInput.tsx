@@ -10,10 +10,10 @@ interface ChatInputProps {
   onSendMessage: () => void;
   onReset: () => void;
   isLoading: boolean;
-  onKeyPress: (e: React.KeyboardEvent) => void;
+  onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
-export const ChatInput = ({ inputMessage, setInputMessage, onSendMessage, onReset, isLoading, onKeyPress }: ChatInputProps) => {
+export const ChatInput = ({ inputMessage, setInputMessage, onSendMessage, onReset, isLoading, onKeyDown }: ChatInputProps) => {
   const t = useTranslations('chatWidget');
 
   return (
@@ -25,7 +25,7 @@ export const ChatInput = ({ inputMessage, setInputMessage, onSendMessage, onRese
             id="chat-input"
             value={inputMessage}
             onChange={e => setInputMessage(e.target.value)}
-            onKeyPress={onKeyPress}
+            onKeyDown={onKeyDown}
             placeholder={t('placeholder')}
             className="w-full px-4 py-3 rounded-2xl border border-muted bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
             disabled={isLoading}

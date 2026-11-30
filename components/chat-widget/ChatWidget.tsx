@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import {
   ChatHeader,
@@ -23,16 +23,31 @@ export default function ModernChatWidget() {
   const isVisible = useScrollVisibility();
   const { data: suggestions = [], isLoading: suggestionsLoading } = useChatSuggestions(isOpen);
   const { typingMessage, isTyping, typeWriterEffect, resetTyping } = useTypeWriter();
-  const { messages, inputMessage, setInputMessage, isLoading, messagesEndRef, sendMessage, handleKeyPress, resetChat } = useChatMessages();
+  const { messages, inputMessage, setInputMessage, isLoading, messagesEndRef, sendMessage, resetChat } = useChatMessages(isTyping);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const isBusy = isLoading || isTyping;
 
-  // Close on Escape key
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  // Close on Escape key & manage focus
   useEffect(() => {
     if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
+    previouslyFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.getElementById('chat-input')?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeChat();
     };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      previouslyFocusedRef.current?.focus();
+    };
   }, [isOpen, closeChat]);
 
   // Enhanced send message with typewriter effect
@@ -53,10 +68,15 @@ export default function ModernChatWidget() {
   return (
     <>
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 transition-opacity duration-300" onClick={closeChat} />
+      <div className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 transition-opacity duration-300" onClick={closeChat} aria-hidden="true" />
 
       {/* Chat Container */}
-      <div className="fixed inset-4 md:inset-8 lg:inset-16 z-50 flex items-center justify-center">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chat-dialog-title"
+        className="fixed inset-4 md:inset-8 lg:inset-16 z-50 flex items-center justify-center"
+      >
         <Card className="w-full max-w-4xl h-full max-h-[800px] flex flex-col shadow-2xl border-0 overflow-hidden bg-background/80 backdrop-blur-xl">
           <ChatHeader onClose={closeChat} />
 
@@ -68,7 +88,7 @@ export default function ModernChatWidget() {
               ) : (
                 <>
                   {messages.map((message) => (
-                    <MessageBubble key={`${message.role}-${message.timestamp.getTime()}`} message={message} />
+                    <MessageBubble key={message.id} message={message} />
                   ))}
 
                   {isLoading && <LoadingIndicator />}
@@ -85,8 +105,8 @@ export default function ModernChatWidget() {
               setInputMessage={setInputMessage}
               onSendMessage={() => handleSendMessage()}
               onReset={handleReset}
-              isLoading={isLoading}
-              onKeyPress={handleKeyPress}
+              isLoading={isBusy}
+              onKeyDown={handleInputKeyDown}
             />
           </div>
         </Card>

@@ -1,12 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/routing';
 
-const locales = ['en', 'es'] as const;
-
-export default createMiddleware({
-  locales,
-  defaultLocale: 'en',
-  localePrefix: 'as-needed',
-});
+export default createMiddleware(routing);
 
 export const config = {
   // Exclude API routes, Next.js internals, static files, and service workers

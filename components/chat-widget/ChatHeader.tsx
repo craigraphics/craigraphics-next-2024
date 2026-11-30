@@ -21,7 +21,7 @@ export const ChatHeader = ({ onClose }: ChatHeaderProps) => {
           <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-accent rounded-full border-2 border-background animate-[pulse_2s_ease-in-out_infinite]" />
         </div>
         <div>
-          <h3 className="font-semibold text-lg text-foreground">{t('title')}</h3>
+          <h3 id="chat-dialog-title" className="font-semibold text-lg text-foreground">{t('title')}</h3>
           <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
       </div>

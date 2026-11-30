@@ -1,7 +1,21 @@
+import { cache } from 'react';
+import { notFound } from 'next/navigation';
 import { getPost } from '@/lib/getPost';
+import { getBlogPosts } from '@/lib/getBlogPosts';
 import { setRequestLocale } from 'next-intl/server';
 import BlogPostContent from '@/components/BlogPostContent';
-import ClientProvider from '@/components/ClientProvider';
+
+const getCachedPost = cache(getPost);
+const locales = ['en', 'es'] as const;
+
+export function generateStaticParams() {
+  return locales.flatMap(locale =>
+    getBlogPosts(locale).map(post => ({
+      locale,
+      slug: post.slug,
+    }))
+  );
+}
 
 export async function generateMetadata(props: { params: Promise<{ locale: string; slug: string }> }) {
   const params = await props.params;
@@ -9,7 +23,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale, slug } = params;
 
   setRequestLocale(locale);
-  const post = await getPost(slug, locale);
+  const post = await getCachedPost(slug, locale);
 
   if (!post) {
     return {
@@ -72,13 +86,9 @@ export default async function BlogPostPage(props: { params: Promise<{ locale: st
   const { locale, slug } = params;
 
   setRequestLocale(locale);
-  const post = await getPost(slug, locale);
+  const post = await getCachedPost(slug, locale);
   if (!post) {
-    return <div>Post not found</div>;
+    notFound();
   }
-  return (
-    <ClientProvider>
-      <BlogPostContent post={post} />
-    </ClientProvider>
-  );
+  return <BlogPostContent post={post} />;
 }

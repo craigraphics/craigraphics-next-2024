@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import { NextIntlClientProvider } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { ThemeProvider } from '@/contexts/ThemeContext';
+import ClientProvider from '@/components/ClientProvider';
 import { Analytics } from '@vercel/analytics/react';
 import '@/app/globals.css';
 
@@ -40,8 +41,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const params = await props.params;
-  const locale = await params.locale;
+  const { locale } = await props.params;
   const baseUrl = 'https://craigraphics.com';
   const url = locale === 'en' ? baseUrl : `${baseUrl}/${locale}`;
   const alternateUrls = {
@@ -109,12 +109,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
 }
 
 export default async function RootLayout(props: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
-  const params = await props.params;
-
+  const { locale } = await props.params;
   const { children } = props;
-
-  // Await the locale parameter
-  const locale = await params.locale;
 
   // Validate locale after awaiting
   /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -139,7 +135,9 @@ export default async function RootLayout(props: { children: React.ReactNode; par
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider locale={locale}>
+            <ClientProvider>{children}</ClientProvider>
+          </ThemeProvider>
         </NextIntlClientProvider>
         <Analytics />
       </body>
