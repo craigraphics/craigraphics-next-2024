@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { BlogPost } from '@/types/blog';
+import { findBlogImage } from '@/lib/blogImage';
 
 export function getBlogPosts(locale: string): BlogPost[] {
   const postsDirectory = path.join(process.cwd(), 'content', 'blog');
@@ -19,19 +20,13 @@ export function getBlogPosts(locale: string): BlogPost[] {
       const slug = fileName.replace(`.${locale}.mdx`, '');
       const fullPath = path.join(postsDirectory, fileName);
       const fileContents = fs.readFileSync(fullPath, 'utf8');
-      const imageFormats = ['webp', 'jpg', 'jpeg', 'png'];
-      let imagePath = null;
       const { data, content } = matter(fileContents) as {
-        data: { title: string; date: string; excerpt: string; author: string };
+        data: { title: string; date: string; excerpt: string; author: string; published?: boolean };
         content: string;
       };
 
-      for (const format of imageFormats) {
-        const potentialPath = path.join(process.cwd(), 'public', 'images', 'blog', slug, `featured-image.${format}`);
-        if (fs.existsSync(potentialPath)) {
-          imagePath = `/images/blog/${slug}/featured-image.${format}`;
-          break;
-        }
+      if (data.published === false) {
+        return null;
       }
 
       return {
@@ -41,10 +36,12 @@ export function getBlogPosts(locale: string): BlogPost[] {
         excerpt: data.excerpt,
         author: data.author,
         content,
-        image: imagePath,
+        image: findBlogImage(slug, 'featured-image'),
+        imageDark: findBlogImage(slug, 'featured-image-dark'),
         language: locale as 'en' | 'es',
       };
-    });
+    })
+    .filter((post): post is NonNullable<typeof post> => post !== null);
 
   return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }

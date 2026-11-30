@@ -6,6 +6,8 @@ export interface BlogPost {
   language: 'en' | 'es';
   category?: string;
   image?: string | null;
+  /** Optional dark-mode cover (featured-image-dark.*). */
+  imageDark?: string | null;
   excerpt?: string;
   readTime?: string;
   author: string;

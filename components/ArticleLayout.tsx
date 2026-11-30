@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import FeaturedImage from '@/components/FeaturedImage';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { BlogPost } from '@/types/blog';
 import { formatDate } from '@/lib/utils';
@@ -8,6 +8,7 @@ import ClientCodeBlock from '@/components/ClientCodeBlock';
 import ShareButton from '@/components/ShareButton';
 import LikeButton from '@/components/LikeButton';
 import { PredictQuiz, RuntimeMachine, StarvationLab, ThreadProof } from '@/components/event-loop';
+import { InterviewStage, MatchStepper, RequirementsSort, RideReplay, Term, WeekOne } from '@/components/design-interview';
 
 interface ArticleLayoutProps {
   post: BlogPost;
@@ -23,6 +24,12 @@ const components = {
   ThreadProof,
   StarvationLab,
   PredictQuiz,
+  InterviewStage,
+  RequirementsSort,
+  MatchStepper,
+  WeekOne,
+  RideReplay,
+  Term,
 };
 
 const ArticleLayout: React.FC<ArticleLayoutProps> = ({ post }) => {
@@ -69,8 +76,9 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({ post }) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData) }}
       />
       <header className="relative h-[40vh] sm:h-[50vh] lg:h-[60vh] mb-8">
-        <Image
-          src={post.image || '/images/placeholder-image.jpg'}
+        <FeaturedImage
+          src={post.image}
+          darkSrc={post.imageDark}
           alt={`Featured image for blog post: ${post.title}`}
           fill
           className="object-cover rounded-md"
