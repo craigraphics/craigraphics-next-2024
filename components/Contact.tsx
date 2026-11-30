@@ -10,7 +10,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Toaster } from '@/components/ui/toaster';
 
 interface EmailFormData {
   email: string;
@@ -150,8 +149,6 @@ const EmailForm: FC = () => {
         >
           {mutation.isPending ? t('form.sending') : t('form.send')}
         </Button>
-
-        <Toaster />
       </form>
     </div>
   );
