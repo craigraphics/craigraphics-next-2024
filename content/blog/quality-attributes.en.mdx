@@ -1,85 +1,148 @@
 ---
-title: "Quality Attributes: The Cornerstone of Software Architecture"
-date: "2024-10-17"
-readTime: "12 min read"
+published: false
+title: "Design Uber: One Ride, Seven Decisions, Six Qualities"
+date: "2026-11-30"
+readTime: "15 min read"
 author: "William Craig"
-tags: ["architecture", "quality", "software", "design", "scalability", "reliability", "security", "performance", "maintainability"]
-excerpt: "Quality attributes are the cornerstone of software architecture. They define the characteristics that determine the overall quality of a system. In this article, we'll explore the key quality attributes that every software architect should consider when designing a system."
+tags: ["System Design", "Software Architecture", "Quality Attributes", "Interview Prep", "Interactive"]
+excerpt: "\"Design Uber\" is the classic system design interview question. Play it here as the candidate: follow one rainy ride, make seven decisions, and learn the six quality attributes every one of them is secretly about."
 ---
 
-In today's fast-paced tech world, mastering system design has become a must-have skill, especially for senior developers. One book that's been making waves in this area is [**System Design Interview - An insider's guide** by **Alex Xu**](https://www.amazon.com/System-Design-Interview-insiders-Second/dp/B08CMF2CQF). It's a practical guide that helps break down complex concepts into manageable, bite-sized pieces, making it a great resource whether you're brushing up on your skills or preparing for interviews. The thing is, system design interviews are now a crucial part of landing that next big opportunity, so being well-versed in quality attributes and architectural principles is no longer optional—it's essential.
+"Design Uber."
 
-For those of us looking to step up in our careers or even just stay competitive in the job market, understanding how to design robust, scalable systems is key. This is where quality attributes come in—they're the secret sauce that makes your system not just functional, but high-performing, reliable, and secure. Courses like [**Michael Pogrebinsky's Software Architecture & Design of Modern Large Scale Systems**](https://www.udemy.com/course/software-architecture-design-of-modern-large-scale-systems/?couponCode=24T1MT101824) really help deepen that knowledge with hands-on examples and strategies, giving you the confidence to navigate the tough questions in interviews. In the following sections, we'll explore some of the most important quality attributes and see how they apply in real-world scenarios.
+That's the whole question. There's a whiteboard, a marker, and someone across the table waiting to hear how you think.
 
-## Performance
+This is a **system design interview**, and lots of software companies run one. You don't write any code. You talk through how you'd build a big, famous app, and the interviewer keeps poking at your answers: what happens when it rains, when a building loses power, when someone tries something sneaky. They aren't really checking whether you know Uber's secret architecture (nobody outside Uber does). They want to see whether you can make a decision, explain it, and say out loud what it costs.
 
-Let's start with one of the big ones—performance. In the world of system design, performance is all about how efficiently your system handles tasks, whether that's processing user requests, fetching data, or running background processes. Think of it like this: nobody likes a slow-loading website or an app that lags at the worst possible moment. A high-performance system ensures that users get the fastest, smoothest experience possible, and that's what keeps them coming back.
+Here's the secret most people only figure out after a few of these: almost every follow-up question is about one of six words. **Performance, scalability, availability, reliability, maintainability and security.** Engineers call them <Term k="qualityAttribute">quality attributes</Term>. They're the difference between an app that works on your laptop and an app that works for a whole city in the rain.
 
-#### Caching
-A classic example of improving performance is caching. Imagine you've built an e-commerce website, and every time a user loads the homepage, your system fetches product data from the database. Now, doing this once or twice might not be a big deal, but when thousands of users hit your site at once, things can slow down real fast. By using caching, you can store frequently accessed data temporarily, so the system doesn't have to hit the database every time. This way, it serves the data faster, reducing load time and giving users that instant response they crave.
+So let's do one together. I'll be the interviewer, and you're the candidate. We'll follow one rider, Maya, on one rainy evening ride from her office to the airport, and every step of her ride forces a decision.
 
-#### Load Balancing
-Another key aspect of performance is load balancing. Let's say you've got a system with multiple servers. Rather than sending all incoming requests to one server (which would definitely slow it down), a load balancer distributes those requests across multiple servers. This helps ensure your system can handle a large number of users at the same time without breaking a sweat.
+Two rules before we start:
 
-So when you're in an interview and they throw a performance question your way, keep these strategies in mind—caching and load balancing are just two of many ways you can boost performance, ensuring your system runs like a well-oiled machine even under pressure.
+- **There are no wrong answers, only answers you'll have to defend.** If you pick something shaky, I'll ask the question that shows the crack. Then you can rethink it, or stick with it and live with the consequences.
+- **Any word with a dotted underline can be tapped**, like <Term k="server">server</Term>. You'll get a plain-language explanation. Use them as much as you like. Nobody's keeping score on that.
 
-## Scalability
+<RequirementsSort lang="en" />
 
-Next up is scalability—another crucial quality attribute that you'll often hear about in interviews. Scalability is basically your system's ability to handle growth. Whether it's more users, more data, or just an increase in traffic, a scalable system can handle it all without breaking down or slowing to a crawl. Imagine it like this: you've built a cool app, and suddenly it goes viral. The last thing you want is for your system to crash just when everyone's trying to use it. That's where scalability comes in—it makes sure your system grows with demand.
+## Two piles: what it does, and how well
 
-There are two main types of scalability: **vertical** and **horizontal**. Vertical scaling is like upgrading your computer—throwing more resources (like CPU or memory) at a single server to make it more powerful. This can work for a while, but there's only so much power you can pack into one machine before it gets too expensive or hits a limit. That's where horizontal scaling shines. Instead of beefing up one server, you add more servers to your system, spreading the load across multiple machines. It's like opening more checkout lines at a busy store—faster and more efficient.
+That sort is the most useful habit in this whole article. Before drawing anything, split the problem in two.
 
-So, when you're talking scalability in interviews, it's all about showing how your system can grow effortlessly—whether it's by adding more resources to a server or more servers to the whole architecture. That's the key to building systems that can handle anything the world throws at them.
+The first pile is **what the app does**: request a ride, see the car, pay. These are <Term k="functional">functional requirements</Term>, and they're usually the easy part to agree on. Nobody argues about whether riders should be able to pay.
 
-## Availability
+The second pile is **how well it has to do those things**: fast, for a whole city at once, through a power cut, without mistakes, easy to change, and safely. That second pile is where all the hard decisions live. Two teams can build exactly the same features and end up with completely different systems, because they made different promises in the second pile.
 
-Let's talk about availability, which boils down to this: how often is your system up and running when users need it? In other words, if someone tries to access your app at 2 AM, will it be there, or will they be met with a frustrating “service unavailable” message? High availability means your system is designed to have minimal downtime, even in the face of unexpected issues. It's a key quality attribute for any system that serves a large number of users or deals with critical data.
+Okay. Maya's leaving work.
 
-Achieving high availability often involves redundancy. Imagine you've got an online store running on a single server. If that server goes down—boom!—your entire store is offline, and you're losing customers. But if you have multiple servers (or even better, servers in different locations), your system can shift the load to a backup when one server fails. This way, users won't even notice the hiccup. That's the power of redundancy. By having duplicate components, whether they're servers, databases, or even entire data centers, you can ensure that your system keeps running smoothly, no matter what.
+<InterviewStage id="map" lang="en" />
 
-Another strategy is using a failover system. This is like having a backup generator for your system. When one part of your system fails, the failover mechanism kicks in and takes over, keeping things running with as little disruption as possible. Think of it as a safety net for your system's availability. Services like AWS and Google Cloud are built with this in mind, offering tools to automatically switch to backups in the event of a failure.
+## Performance: fast for how many people?
 
-In interviews, availability questions are all about showing that you understand how to keep a system up and running under any circumstances. Whether you're dealing with hardware failures, network issues, or a sudden spike in users, having strategies like redundancy and failover in place ensures that your system will be there when it's needed most.
+**Performance** is how quickly the system answers. The catch is the part people forget: *with how many people using it?* Engineers call that the <Term k="load">load</Term>. A map that's instant for one tester and takes 4 seconds for 100,000 drivers isn't "fast" or "slow". It's fast at one load and slow at another.
 
-## Reliability
+When engineers write a performance goal, they usually aim at the slow end, not the average: "at least 95 out of 100 map opens show cars within one second". The time that 95 out of 100 beat is called the <Term k="p95">p95</Term>, so that goal says "keep the p95 under a second". Averages hide the people having a bad time. The p95 shows them, and the very slowest few are still worth a look.
 
-When it comes to reliability, we're talking about how often your system does what it's supposed to do without fail. It's all about consistency—can users trust that your app will work as expected, every single time they use it? A reliable system doesn't crash unexpectedly or return incorrect data, and it has mechanisms in place to recover gracefully if something goes wrong. Basically, reliability ensures that your system is dependable, which is crucial for keeping users happy and building trust.
+The real lesson of this stage isn't "use an <Term k="index">index</Term>", though. It's noticing that you have **two kinds of data that deserve different treatment**. A driver's position from 4 seconds ago is about to be replaced by the next update anyway, so losing it costs almost nothing. A trip record is a promise, involving money. Once you see that, they stop sharing a machine.
 
-One common way to improve reliability is by building fault tolerance into your system. This means designing your system to keep working even when part of it fails. Think of it like a plane with multiple engines—if one engine stops working, the plane doesn't fall out of the sky because the other engines can pick up the slack. In system design, this might involve using replicas or clusters for critical components, so if one server or database node goes down, another one takes over seamlessly.
+<InterviewStage id="request" lang="en" />
 
-Another important concept is error detection and handling. In a reliable system, you don't just let errors happen silently; you anticipate them and handle them proactively. Let's say your app relies on an external API for data. If that API goes down, your app should be able to detect that and handle it, maybe by switching to a backup API or showing users a friendly error message rather than crashing. It's all about building in checks and balances to ensure that small failures don't snowball into major outages.
+## Scalability: does that speed survive a crowd?
 
-In interviews, when reliability comes up, it's your chance to show that you can build systems that users can count on. Whether it's through fault tolerance, redundancy, or solid error-handling techniques, you want to demonstrate that your system won't just work—it'll work reliably, even when things go wrong.
+**Scalability** is whether the system stays fast when the crowd grows, here from 50 requests a second to 500. Usually you get there by adding machines and splitting the work between them.
 
+The trap is scaling the part that's *easy* to scale instead of the part that's actually waiting. Adding API servers is easy. They're <Term k="stateless">stateless</Term>, so you can make copies all day, and a <Term k="loadBalancer">load balancer</Term> will happily spread requests across them. But if the requests are queuing up somewhere else, you've just paid for ten bored machines.
 
-## Maintainability
+Ride-hailing hands you a gift: a rider in Lisbon never needs a driver in Porto. When the problem gives you a natural seam like that, split along it. That's what a <Term k="partition">partition</Term> is. But a storm is local. Splitting by city protects Porto from Lisbon, not Lisbon from itself. So you split again, into small <Term k="mapCell">map cells</Term>, and send extra help to the busy ones.
 
-Now let's dive into maintainability, which is all about how easy it is to keep your system in good shape over time. As developers, we all know that writing code is just the beginning—what happens when that code needs updates, new features, or bug fixes? A maintainable system makes this process a breeze. You want your code to be clean, well-organized, and easy for any developer (even one who didn't write it) to understand and work with.
+<InterviewStage id="match" lang="en" />
 
-A key factor in maintainability is modularity. Imagine you're working on a large project, and one feature breaks—if your code is well-structured into modules, you can fix that one feature without worrying about breaking the rest of the system. It's like having a well-organized toolbox: if your tools are all over the place, it's hard to find what you need, but if everything's in its own compartment, it's quick and easy to grab what you need without disrupting anything else. A maintainable system follows the same principle by keeping related code grouped together and reducing dependencies between different parts of the system.
+Let's slow that moment right down. Same evening, same two riders, three different rules. Pick a rule, guess how Sam's evening goes, then step through it.
 
-Another important aspect is clear documentation. I know, writing docs isn't the most exciting part of development, but trust me, future-you (and future developers) will thank you! Well-documented code explains how things work and why decisions were made, making it easier for anyone to jump in and make updates without hours of reverse engineering. This is especially helpful when you're dealing with legacy code—without good documentation, even small changes can become a headache.
+<MatchStepper lang="en" />
 
-In job interviews, maintainability questions usually focus on your ability to create systems that are easy to work on long after the initial build. If you can show that you understand the importance of modularity, clean code, and documentation, you'll demonstrate that you know how to build systems that not only work well today but can easily adapt and evolve in the future.
+## Reliability vs availability: answering now, or answering right
 
-## Security
+These two get mixed up constantly, so here's the cleanest way I know to tell them apart:
 
-Last but definitely not least, let's talk about security. In today's world, where data breaches and cyberattacks are all over the headlines, designing secure systems is non-negotiable. Security is all about protecting your system and its data from unauthorized access, breaches, and potential threats. A secure system ensures that users' sensitive information, like passwords or payment details, stays safe and doesn't fall into the wrong hands.
+- **Availability** asks: *did the system answer?*
+- **Reliability** asks: *can you trust the answer?*
 
-One of the most fundamental ways to secure your system is through authentication and authorization. Authentication is about verifying that users are who they say they are (think usernames, passwords, or even multi-factor authentication), while authorization determines what those users are allowed to do once they're inside. For example, an online banking system will allow a regular user to view their account balance but will restrict access to administrative functions like managing other users.
+Under "each matcher decides", the system was perfectly available. Every request got a fast reply. But one of those replies was "Carlos is on his way" to the wrong person. Fast and wrong.
 
-Another important security measure is encryption. Encryption transforms sensitive data into an unreadable format, which can only be converted back to its original form by authorized parties with the right keys. This is critical for protecting data, both when it's being stored (at rest) and when it's being transmitted (in transit). For instance, HTTPS (the secure version of HTTP) ensures that data sent between a user's browser and a website is encrypted, keeping it safe from prying eyes.
+Under "reserve each driver", Sam's matcher briefly couldn't reach the shared list that knows Carlos's status. So it said "still looking" instead of guessing. That's a small, deliberate loss of availability to protect reliability. When parts of a system can't talk to each other, you have to pick: answer now and maybe be wrong, or wait until you can be right. For "who gets this car", you want right. For "roughly where are the cars", now is fine.
 
-You'll also want to think about security best practices like keeping your software dependencies up to date, regularly patching known vulnerabilities, and conducting security audits or using penetration testing to find and fix weaknesses in your system. These proactive steps can help you stay ahead of potential threats and keep your system secure over the long term.
+<InterviewStage id="ride" lang="en" />
 
-In interviews, security is a huge topic, and your ability to design systems with strong safeguards in place can set you apart. When talking about security, it's all about demonstrating that you understand both the common threats (like SQL injection or cross-site scripting) and the strategies to prevent them—whether that's through proper access controls, encryption, or secure coding practices. In short, a secure system isn't just about locking things down—it's about thinking ahead and staying one step ahead of potential attackers.
+## Availability: staying up when things break
 
-## Wrapping Up
+**Availability** is simple to say: when someone opens the app, does it answer? Teams measure it as the share of time, or of requests, that got a proper answer in time, and describe it in "<Term k="nines">nines</Term>". Measured over a year, 99.9% sounds basically perfect, but it still allows almost **9 hours of downtime a year**. 99.99% allows about 53 minutes. Every extra nine costs real money, because you're paying for spare copies of everything, kept ready to take over.
 
-We've only touched on a few of the essential quality attributes—performance, scalability, availability, reliability, maintainability, and security—but there are many more, like usability, testability, and modifiability, which are just as important depending on the project. One crucial thing to remember in system design is that a lot of decisions come down to trade-offs between these attributes. Optimizing for one often means compromising on another. For example, boosting performance might affect maintainability, or ensuring high availability might increase system complexity.
+Two ideas carry most of the weight here. First, **redundancy**: keep a live copy somewhere else, so losing one building doesn't take you down. Second, **graceful degradation**: when something breaks, decide in advance what still works. A phone in a tunnel can't reach anyone, no matter how good your <Term k="dataCenter">data centers</Term> are. But the trip can keep going, the phone can save its GPS points, and Maya can see "last seen 30 seconds ago" instead of an error. Rides already in progress matter more than new bookings, so protect them first.
 
-That's why it's so important to fully understand the system's requirements before making any decisions. Every system has different priorities, and what works for one project might not work for another. A deep understanding of the system's needs helps you strike the right balance between competing quality attributes, ensuring that you're building something robust and flexible enough to cover the client's needs without unnecessary complexity or inefficiency.
+And practice the switch-over. A <Term k="failover">failover</Term> that's never been tested is a hope, not a plan.
 
-To keep growing as developers, it's crucial to stay curious and keep learning. Books like System Design by Alex Xu are fantastic starting points, but continuous learning—through courses, workshops, and real-world practice—will sharpen your skills further. Michael Pogrebinsky's courses on software architecture are another great resource for understanding how to make these trade-offs effectively.
+<InterviewStage id="pay" lang="en" />
 
-In the end, mastering these attributes and understanding the trade-offs isn't just about landing the next job—it's about building systems that deliver real value, stand the test of time, and meet the unique challenges of each project. Whether you're building a small app or a large-scale system, having a clear grasp of these principles will guide you in making the best decisions for creating systems that are both resilient and future-proof.
+## Reliability, part two: a timeout isn't an answer
+
+This is my favorite stage, because the lesson fits in one sentence: **a <Term k="timeout">timeout</Term> tells you that you didn't hear back, not whether the thing happened.**
+
+When the payment company's reply got lost, Maya might have paid or might not. Both "charge again" and "never retry" are guesses. The fix is to make repeats harmless. If every attempt for the same trip carries the same label, an <Term k="idempotencyKey">idempotency key</Term>, the payment company can recognize the repeat and charge only once. (The same idea applies to "end trip" itself: ending a trip should happen exactly once, however many times the phone asks.)
+
+Real systems retry constantly: phones, servers and networks all do it on their own. So the question is never "will this happen twice?". It will. The question is "what happens when it does?"
+
+<InterviewStage id="receipt" lang="en" />
+
+## Security: who you are vs what you're allowed to see
+
+Two words to keep separate:
+
+- <Term k="authentication">Authentication</Term>: **who are you?** Logging in.
+- <Term k="authorization">Authorization</Term>: **is this yours?** Checking, on every request, whether this person may see *this* receipt.
+
+The tester was logged in. They just weren't Maya. Changing a number in a link and getting someone else's data is such a well-known mistake that <Term k="owasp">OWASP</Term>, the web-security non-profit, puts it at number one in its 2023 list of API security risks. It has a scary name, *broken object level authorization*, which just means "we checked who you were, but never checked whether this was yours."
+
+Good security also means showing each person only what they need. The driver needs the pickup point, not Maya's full receipt history. And security always costs someone some convenience, here your own support team. That's fine, as long as you choose who pays on purpose.
+
+<InterviewStage id="evolve" lang="en" />
+
+## Maintainability: change is a feature
+
+**Maintainability** is how easily and safely the team can change the system. It's the quality nobody demos and everybody pays for. Every business eventually asks for a new city, a new fee or a new rule, and a system that takes three weeks to change a price will lose to one that takes two days.
+
+The pattern is the same one we used for location data: put each thing in one obvious place. Pricing in three places means three chances to forget one. Pricing in one place, with each city's rules stored as <Term k="rulesAsData">data</Term> that's checked before it goes live, means a new city is usually a new set of rules, not a new project (as long as the new rules fit the format you designed). And remember *which* rules and which numbers priced each trip. Someone will ask, usually a month later.
+
+## Week one
+
+That's all seven decisions. But a system design doesn't end when the interview does. It ends a week after launch, when the real world starts sending messages.
+
+<WeekOne lang="en" />
+
+Notice that even the strong answers sent a bill. That isn't a trick. **Every quality attribute you buy is paid for with another one**, or with money, or with someone's time. Good engineers aren't the ones who avoid costs. They're the ones who can tell you exactly what they paid, and why it was worth it.
+
+<RideReplay lang="en" />
+
+## What to take into a real interview
+
+If you remember three things from Maya's ride:
+
+1. **Ask before you draw.** Split the problem into what it does and how well it has to do it. The second pile is where the interview really happens.
+2. **Name the quality before the fix.** "This is a scalability problem, the search doesn't grow with the crowd" is a much stronger sentence than "let's add a cache".
+3. **Say the cost out loud.** Every answer in this article had one. Interviewers don't expect free lunches. They expect you to know the price.
+
+<table>
+  <thead>
+    <tr><th>Quality</th><th>The plain question</th><th>Where Maya felt it</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Performance</td><td>How fast, at this load?</td><td>Cars appearing on the map</td></tr>
+    <tr><td>Scalability</td><td>Does it stay fast when the crowd grows?</td><td>Everyone booking in the rain</td></tr>
+    <tr><td>Availability</td><td>Does it answer at all?</td><td>The data center losing power</td></tr>
+    <tr><td>Reliability</td><td>Can I trust the answer?</td><td>Carlos promised to two people, the lost payment reply</td></tr>
+    <tr><td>Maintainability</td><td>How easily and safely can we change it?</td><td>Launching Seville</td></tr>
+    <tr><td>Security</td><td>Who can see or do this?</td><td>The receipt link</td></tr>
+  </tbody>
+</table>
+
+<strong className="text-secondary">Next time someone says "design Uber", you'll know the question underneath: which of these six are we protecting, and what are we willing to pay for them?</strong>
