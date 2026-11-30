@@ -135,7 +135,7 @@ export default async function RootLayout(props: { children: React.ReactNode; par
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider>
+          <ThemeProvider locale={locale}>
             <ClientProvider>{children}</ClientProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
