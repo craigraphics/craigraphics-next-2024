@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BlogPost } from '@/types/blog';
 import Layout from '@/components/layout/Layout';
-import Image from 'next/image';
+import FeaturedImage from '@/components/FeaturedImage';
 import { formatDate } from '@/lib/utils';
 
 interface BlogListProps {
@@ -49,8 +49,9 @@ export default function BlogList({ posts, locale, t }: BlogListProps) {
             </header>
             <Link href={postHref(featuredPost.slug)}>
               <figure className="relative h-64 md:h-96">
-                <Image
-                  src={featuredPost.image || '/images/placeholder-image.jpg'}
+                <FeaturedImage
+                  src={featuredPost.image}
+                  darkSrc={featuredPost.imageDark}
                   alt={`Featured image for blog post: ${featuredPost.title}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -70,8 +71,9 @@ export default function BlogList({ posts, locale, t }: BlogListProps) {
             >
               <Link href={postHref(post.slug)} className="group">
                 <figure className="relative h-48">
-                  <Image
-                    src={post.image || '/images/placeholder-image.jpg'}
+                  <FeaturedImage
+                    src={post.image}
+                    darkSrc={post.imageDark}
                     alt={`Featured image for blog post: ${post.title}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

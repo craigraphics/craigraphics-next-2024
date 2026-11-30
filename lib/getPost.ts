@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { BlogPost } from '@/types/blog';
+import { findBlogImage } from '@/lib/blogImage';
 
 const VALID_LOCALES = ['en', 'es'] as const;
 const SLUG_REGEX = /^[a-z0-9-]+$/i;
@@ -29,7 +30,11 @@ export function blogPostExists(slug: string): boolean {
   }
   return VALID_LOCALES.some(locale => {
     const fullPath = resolvePostPath(slug, locale);
-    return fullPath !== null && fs.existsSync(fullPath);
+    if (fullPath === null || !fs.existsSync(fullPath)) {
+      return false;
+    }
+    const { data } = matter(fs.readFileSync(fullPath, 'utf8')) as { data: { published?: boolean } };
+    return data.published !== false;
   });
 }
 
@@ -45,35 +50,19 @@ export async function getPost(slug: string, locale: string): Promise<BlogPost | 
     return null;
   }
 
-  const imageFormats = ['webp', 'jpg', 'jpeg', 'png'];
-  let imagePath = null;
-  let avatar = null;
-
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(fileContents) as {
-    data: { title: string; date: string; readTime: string; author: string; tags: string[]; excerpt?: string };
+    data: { title: string; date: string; readTime: string; author: string; tags: string[]; excerpt?: string; published?: boolean };
     content: string;
   };
 
-  for (const format of imageFormats) {
-    if (!imagePath) {
-      const potentialPathForFeatured = path.join(process.cwd(), 'public', 'images', 'blog', slug, `featured-image.${format}`);
-      if (fs.existsSync(potentialPathForFeatured)) {
-        imagePath = `/images/blog/${slug}/featured-image.${format}`;
-      }
-    }
-
-    if (!avatar) {
-      const potentialPathForAvatar = path.join(process.cwd(), 'public', 'images', 'blog', slug, `profile.${format}`);
-      if (fs.existsSync(potentialPathForAvatar)) {
-        avatar = `/images/blog/${slug}/profile.${format}`;
-      }
-    }
-
-    if (imagePath && avatar) {
-      break;
-    }
+  // Unpublished posts stay in the repo but are hidden everywhere: direct URLs 404.
+  // SHOW_DRAFTS=1 opens them by direct URL for previewing; they still never appear in lists or the sitemap.
+  if (data.published === false && process.env.SHOW_DRAFTS !== '1') {
+    return null;
   }
+
+  const avatar = findBlogImage(slug, 'profile');
 
   return {
     slug,
@@ -81,7 +70,8 @@ export async function getPost(slug: string, locale: string): Promise<BlogPost | 
     date: data.date,
     excerpt: data.excerpt,
     content,
-    image: imagePath,
+    image: findBlogImage(slug, 'featured-image'),
+    imageDark: findBlogImage(slug, 'featured-image-dark'),
     avatar: avatar ?? '/images/profile.png', // posts without their own profile photo use the site one
     readTime: data.readTime,
     author: data.author,
