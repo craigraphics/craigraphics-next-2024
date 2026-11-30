@@ -40,13 +40,13 @@ function getClientTheme(): Theme {
   } catch {
     // Ignore storage access errors in restricted browsing modes
   }
-  if (document.documentElement.classList.contains('dark')) return 'dark';
   if (document.documentElement.classList.contains('light')) return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  // Dark is the site's default until the visitor picks light with the toggle.
+  return 'dark';
 }
 
 function getServerTheme(): Theme {
-  return 'light';
+  return 'dark';
 }
 
 function syncDomTheme(theme: Theme) {

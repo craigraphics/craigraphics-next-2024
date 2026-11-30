@@ -27,13 +27,15 @@ const geistMono = localFont({
 
 const validLocales = ['en', 'es'] as const;
 
-// Inline script to set the theme class synchronously before first paint, preventing flash
+// Inline script to set the theme class synchronously before first paint, preventing flash.
+// Dark is the default; only a theme the visitor chose (saved in localStorage) overrides it.
 const themeScript = `(function(){
+  var t = 'dark';
   try {
-    var t = localStorage.getItem('theme');
-    if (!t) { t = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; }
-    document.documentElement.classList.add(t);
+    var s = localStorage.getItem('theme');
+    if (s === 'light' || s === 'dark') t = s;
   } catch(e) {}
+  document.documentElement.classList.add(t);
 })();`;
 
 export function generateStaticParams() {
