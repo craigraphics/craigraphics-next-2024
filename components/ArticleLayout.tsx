@@ -97,7 +97,7 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({ post }) => {
             </div>
             <div className="flex items-center space-x-4">
               <LikeButton slug={post.slug} />
-              <ShareButton title={post.title} url={`${process.env.NEXT_PUBLIC_BASE_URL}/blog/${post.slug}`} />
+              <ShareButton title={post.title} url={url} />
             </div>
           </div>
           <h1 className="text-4xl font-bold text-primary mb-12 mt-6 underline-heading">{post.title}</h1>

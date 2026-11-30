@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { addLike, getLikes, hasLiked, voterId } from '@/lib/likes-store';
+import { blogPostExists, isValidSlug } from '@/lib/getPost';
 
 const UNAVAILABLE = { error: 'Like counts are temporarily unavailable' } as const;
 
@@ -18,8 +19,12 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const slug = searchParams.get('slug');
 
-  if (!slug) {
-    return NextResponse.json({ error: 'Slug is required' }, { status: 400 });
+  if (!slug || !isValidSlug(slug)) {
+    return NextResponse.json({ error: 'A valid slug is required' }, { status: 400 });
+  }
+
+  if (!blogPostExists(slug)) {
+    return NextResponse.json({ error: 'Post not found' }, { status: 404 });
   }
 
   // No early "is it configured?" return: a bad configuration should travel the
@@ -47,8 +52,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
 
-  if (typeof slug !== 'string' || !slug) {
-    return NextResponse.json({ error: 'Slug is required' }, { status: 400 });
+  if (typeof slug !== 'string' || !isValidSlug(slug)) {
+    return NextResponse.json({ error: 'A valid slug is required' }, { status: 400 });
+  }
+
+  if (!blogPostExists(slug)) {
+    return NextResponse.json({ error: 'Post not found' }, { status: 404 });
   }
 
   try {

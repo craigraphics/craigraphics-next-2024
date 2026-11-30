@@ -163,7 +163,12 @@ async function redisRateLimit(id: string): Promise<RateLimitInfo> {
   let retryAfter = WINDOW_SECS;
   try {
     const ttl = await withDeadline('rate limit ttl', client().ttl(key));
-    if (typeof ttl === 'number' && ttl > 0) retryAfter = ttl;
+    if (typeof ttl === 'number' && ttl > 0) {
+      retryAfter = ttl;
+    } else if (ttl === -1) {
+      // Heal a key missing its expiry (e.g., if a prior request failed between incr and expire)
+      await withDeadline('rate limit expire', client().expire(key, WINDOW_SECS));
+    }
   } catch (error) {
     console.error('[chat] could not read the rate limit TTL, reporting the full window:', error);
   }

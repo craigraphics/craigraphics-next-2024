@@ -2,6 +2,7 @@ import dynamic from 'next/dynamic';
 import Header from './Header';
 import Footer from './Footer';
 import ClientProvider from '../ClientProvider';
+import { Toaster } from '@/components/ui/toaster';
 
 const ChatWidget = dynamic(() => import('../ChatWidget'));
 
@@ -27,6 +28,7 @@ const Layout = ({ children, showChat = true }: LayoutProps) => {
           <ChatWidget />
         </ClientProvider>
       )}
+      <Toaster />
       <Footer />
     </div>
   );
