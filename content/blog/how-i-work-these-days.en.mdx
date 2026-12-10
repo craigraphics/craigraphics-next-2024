@@ -1,0 +1,56 @@
+---
+title: "How I Work These Days"
+date: "2026-12-08"
+readTime: "3 min read"
+author: "William Craig"
+tags: ["AI", "AI Agents", "Claude Code", "Developer Workflow", "Productivity", "Terminal", "Tailscale"]
+excerpt: "A snapshot of how my day-to-day workflow looks right now: coding agents in the terminal, three devices linked over Tailscale, voice prompts, and everything running on my own machines."
+imagePosition: "90% center"
+---
+
+The way I work has changed a lot over the past few months. Not in one big jump, but one tool at a time, until one day I noticed that everything just fits together.
+
+This isn't a guide, and I'm not trying to convince anyone to copy it. It's just a snapshot of how my days look right now, because I'm enjoying it.
+
+## How we all got here
+
+Most developers went through the same progression: <LinkPreview href="https://github.com/features/copilot" preview="/images/blog/how-i-work-these-days/previews/github-copilot.webp" title="GitHub Copilot">GitHub Copilot</LinkPreview> for autocomplete, <LinkPreview href="https://chatgpt.com/overview/" preview="/images/blog/how-i-work-these-days/previews/chatgpt.webp" title="ChatGPT">ChatGPT</LinkPreview> for full files, <LinkPreview href="https://cursor.com" preview="/images/blog/how-i-work-these-days/previews/cursor.webp" title="Cursor">Cursor</LinkPreview> wired into the whole codebase, and then <LinkPreview href="https://claude.com/product/claude-code" preview="/images/blog/how-i-work-these-days/previews/claude-code.webp" title="Claude Code">Claude Code</LinkPreview> in the terminal. That last step is where things really changed for me.
+
+Claude Code was the first to work right inside my projects instead of handing me snippets to copy and paste: it ran scripts, created files and made changes directly on my machine.
+
+But that brought a new problem. I'd have many terminal windows open, each working on a different part of a project, and it got messy fast. It's like best practices in code: without some order, things get harder every time you add something.
+
+## Where the work lives
+
+For that, I landed on <LinkPreview href="https://herdr.dev" preview="/images/blog/how-i-work-these-days/previews/herdr.webp" title="Herdr">Herdr</LinkPreview>, a terminal multiplexer made for AI coding agents. It's like tmux, but it shows me which agents are working, waiting on me, or done, and sessions keep running when I switch devices or lose connection. Its Android app is probably my favorite part: I can reply to a session from my phone, then sit down at either laptop and keep going.
+
+The other piece is <LinkPreview href="https://orca.dev" preview="/images/blog/how-i-work-these-days/previews/orca.webp" title="Orca">Orca</LinkPreview>. It fills the gap Cursor used to fill for me. When I want to look deeper into a codebase, plan visually, or set up templates, I open Orca, where each agent works in its own copy of the project.
+
+## My devices, always connected
+
+I move between a MacBook Air, a Dell running <LinkPreview href="https://omarchy.org" preview="/images/blog/how-i-work-these-days/previews/omarchy.webp" title="Omarchy">Omarchy</LinkPreview> (a Linux setup that I think is one of the most AI-friendly out there) and a Pixel 11 Pro. Both laptops stay awake with the lid closed, <LinkPreview href="https://tailscale.com" preview="/images/blog/how-i-work-these-days/previews/tailscale.webp" title="Tailscale">Tailscale</LinkPreview> keeps all three linked, and the Pixel's built-in Debian terminal lets me SSH into either laptop.
+
+With Herdr and Tailscale together, I can run an agent in any terminal tab on either laptop, from any device. I don't have to sit in front of a computer to code anymore.
+
+## Agents working together
+
+I run <LinkPreview href="https://claude.com/product/claude-code" preview="/images/blog/how-i-work-these-days/previews/claude-code.webp" title="Claude Code">Claude Code</LinkPreview>, <LinkPreview href="https://openai.com/codex" preview="/images/blog/how-i-work-these-days/previews/codex.webp" title="OpenAI Codex">Codex</LinkPreview> and <LinkPreview href="https://antigravity.google" preview="/images/blog/how-i-work-these-days/previews/antigravity.webp" title="Google Antigravity">Antigravity</LinkPreview> side by side. Most of the time Claude Opus 5.5 leads the work, and for big tasks where many parts have to stay in sync, I switch to Fable, which costs more. The agents review each other's work and catch things I would have missed.
+
+## A more personal agent
+
+Not everything is about building projects. I started with ChatGPT's memory, which was handy, but sessions didn't last and it couldn't reach out to me or run things on a schedule. Then <LinkPreview href="https://openclaw.ai" preview="/images/blog/how-i-work-these-days/previews/openclaw.webp" title="OpenClaw">OpenClaw</LinkPreview> let me talk to my own agent through <LinkPreview href="https://www.whatsapp.com" preview="/images/blog/how-i-work-these-days/previews/whatsapp.webp" title="WhatsApp">WhatsApp</LinkPreview> or <LinkPreview href="https://telegram.org" preview="/images/blog/how-i-work-these-days/previews/telegram.webp" title="Telegram">Telegram</LinkPreview>. Building it and teaching it skills was really fun, but my use didn't go much further than that.
+
+Today, <LinkPreview href="https://deepmind.google/models/gemini/" preview="/images/blog/how-i-work-these-days/previews/gemini.webp" title="Google Gemini">Gemini</LinkPreview> models connect to my Gmail, Google Maps and other everyday tools, and I can talk to Claude Code over Telegram without the extra toolset that still feels a little immature to me.
+
+## The everyday pieces
+
+- **<LinkPreview href="https://superwhisper.com" preview="/images/blog/how-i-work-these-days/previews/superwhisper.webp" title="Superwhisper">Superwhisper</LinkPreview>.** I talk most of my prompts now instead of typing them.
+- **<LinkPreview href="https://telegram.org" preview="/images/blog/how-i-work-these-days/previews/telegram.webp" title="Telegram">Telegram</LinkPreview>.** A bot running on Gemini Neon answers from my own memory database and sends me scheduled reminders.
+- **<LinkPreview href="https://github.com/craigraphics/jarvis" preview="/images/blog/how-i-work-these-days/previews/jarvis.webp" title="Jarvis on GitHub">Jarvis</LinkPreview>.** A small voice tool I built for my Mac. Simple commands run right away, Jev from <LinkPreview href="https://typesafe.ai" preview="/images/blog/how-i-work-these-days/previews/typesafe.webp" title="TypeSafe AI">TypeSafe</LinkPreview> handles looser phrasing, and an LLM only steps in when it's really needed.
+- **<LinkPreview href="https://github.com" preview="/images/blog/how-i-work-these-days/previews/github.webp" title="GitHub">GitHub</LinkPreview> and <LinkPreview href="https://vercel.com" preview="/images/blog/how-i-work-these-days/previews/vercel.webp" title="Vercel">Vercel</LinkPreview>.** Once changes are merged, they go straight to production.
+
+## Where it stands
+
+Everything runs on my own machines, with no VPS. Even this article was made that way: I wrote it by voice from my phone, one of my laptops did the work, and a few minutes after I asked it to merge, it was live.
+
+It isn't finished, and it probably never will be. Right now, though, being able to build things and stay connected to everything this easily feels like putting on a jet suit and launching straight for the stratosphere. It's an incredible feeling, and I can't wait to see what comes next.

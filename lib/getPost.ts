@@ -52,7 +52,7 @@ export async function getPost(slug: string, locale: string): Promise<BlogPost | 
 
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(fileContents) as {
-    data: { title: string; date: string; readTime: string; author: string; tags: string[]; excerpt?: string; published?: boolean };
+    data: { title: string; date: string; readTime: string; author: string; tags: string[]; excerpt?: string; published?: boolean; imagePosition?: string };
     content: string;
   };
 
@@ -72,6 +72,7 @@ export async function getPost(slug: string, locale: string): Promise<BlogPost | 
     content,
     image: findBlogImage(slug, 'featured-image'),
     imageDark: findBlogImage(slug, 'featured-image-dark'),
+    imagePosition: data.imagePosition,
     avatar: avatar ?? '/images/profile.png', // posts without their own profile photo use the site one
     readTime: data.readTime,
     author: data.author,
