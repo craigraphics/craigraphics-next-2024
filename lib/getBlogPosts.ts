@@ -21,7 +21,7 @@ export function getBlogPosts(locale: string): BlogPost[] {
       const fullPath = path.join(postsDirectory, fileName);
       const fileContents = fs.readFileSync(fullPath, 'utf8');
       const { data, content } = matter(fileContents) as {
-        data: { title: string; date: string; excerpt: string; author: string; published?: boolean };
+        data: { title: string; date: string; excerpt: string; author: string; published?: boolean; imagePosition?: string };
         content: string;
       };
 
@@ -38,6 +38,7 @@ export function getBlogPosts(locale: string): BlogPost[] {
         content,
         image: findBlogImage(slug, 'featured-image'),
         imageDark: findBlogImage(slug, 'featured-image-dark'),
+        imagePosition: data.imagePosition,
         language: locale as 'en' | 'es',
       };
     })

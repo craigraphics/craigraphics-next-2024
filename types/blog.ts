@@ -8,6 +8,8 @@ export interface BlogPost {
   image?: string | null;
   /** Optional dark-mode cover (featured-image-dark.*). */
   imageDark?: string | null;
+  /** Optional CSS object-position for cover image cropping (e.g. "90% center"). */
+  imagePosition?: string;
   excerpt?: string;
   readTime?: string;
   author: string;

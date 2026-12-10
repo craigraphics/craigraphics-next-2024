@@ -56,6 +56,7 @@ export default function BlogList({ posts, locale, t }: BlogListProps) {
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="rounded-r-md object-cover"
+                  style={featuredPost.imagePosition ? { objectPosition: featuredPost.imagePosition } : undefined}
                   priority
                 />
               </figure>
@@ -78,6 +79,7 @@ export default function BlogList({ posts, locale, t }: BlogListProps) {
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover"
+                    style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined}
                     loading="lazy"
                   />
                 </figure>

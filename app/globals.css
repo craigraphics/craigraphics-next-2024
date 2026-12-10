@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -38,6 +34,9 @@ body {
     --ring: 222.2 84% 4.9%;
 
     --radius: 0.5rem;
+
+    --prose-body: 222 24% 28%;
+    --prose-bold: 222 32% 18%;
   }
 
   .dark {
@@ -64,6 +63,9 @@ body {
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
+
+    --prose-body: 213 20% 82%;
+    --prose-bold: 212 24% 88%;
   }
 }
 
@@ -72,7 +74,7 @@ body {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
