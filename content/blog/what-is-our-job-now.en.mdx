@@ -27,9 +27,9 @@ Let's say your app takes payments. How do you protect the credit card data? Who 
 
 The AI can help you with all of that, but you have to know to ask. Knowing what to ask is a big part of our job now.
 
-On one project, the AI was about to change a setting that looked simple. I stopped it and asked one question: who else is using this?
+Now imagine the AI is about to change a setting that looks simple. Before you say yes, ask one question: who else is using this?
 
-It turned out that other people depended on it, and so did some automated tests. Changing it would have broken things for all of them, and nobody would have known why. After that one question, it was clear that we did not need to touch it at all.
+Maybe another team depends on it, and nobody wrote that down anywhere. The AI cannot know that unless you tell it.
 
 ## The work starts before the code
 
@@ -69,13 +69,15 @@ A review skill can explain what the PR is trying to do and walk you through the 
 
 It can even give you a verdict, but that is only a guide. Once you understand the PR, you decide if you approve it or leave comments.
 
-## Shipping is less scary now
+## The tests passed, and it was still wrong
 
-A few years ago, a deployment could take half a day of manual checks, and we still hoped nothing broke.
+On one of my side projects, the AI built a feature and the tests passed. But when I tried it myself, something was not right.
 
-Now we have CI/CD, feature flags and better monitoring. If a release causes trouble, you can often turn it off with a flag. Things still break, but you can recover much faster.
+So I did a simple test. I gave it a case where I already knew the answer, and it still got it wrong.
 
-That changes how we should think about building. Processes that used to be slow and risky are much easier now, and we should take advantage of that instead of playing it too safe. Do not be afraid to go further, try bigger ideas, and build things you used to put off. Right now, a lot of the limits holding us back are not technical anymore. Often, the biggest limit is our own imagination.
+The AI had tested its own work with clean and perfect examples, and real people are not like that. The feature was also missing information that it needed to give a good answer.
+
+After that, the AI found the causes and fixed them. But somebody had to look at a passing test and say: there is something going on here that is not accurate. You learn that with experience.
 
 ## Be ready for the unpredictable
 

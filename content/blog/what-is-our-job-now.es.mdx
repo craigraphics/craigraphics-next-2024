@@ -27,9 +27,9 @@ Supongamos que tu aplicación recibe pagos. ¿Cómo proteges los datos de las ta
 
 La IA puede ayudarte con todo eso, pero tienes que saber preguntarlo. Saber qué preguntar es una gran parte de nuestro trabajo ahora.
 
-En un proyecto, la IA estaba a punto de cambiar una configuración que parecía sencilla. La detuve e hice una pregunta: ¿quién más está usando esto?
+Ahora imagina que la IA está a punto de cambiar una configuración que parece sencilla. Antes de decir que sí, haz una pregunta: ¿quién más está usando esto?
 
-Resultó que otras personas dependían de ella, y también algunas pruebas automatizadas. Cambiarla habría roto cosas para todos ellos, y nadie habría sabido por qué. Después de esa sola pregunta, quedó claro que no necesitábamos tocarla en absoluto.
+Tal vez otro equipo depende de ella y nadie lo dejó escrito en ningún lado. La IA no puede saberlo si tú no se lo dices.
 
 ## El trabajo empieza antes del código
 
@@ -69,13 +69,15 @@ Un *skill* de revisión puede explicar qué intenta hacer el PR y guiarte por lo
 
 Incluso puede darte un veredicto, pero eso es solo una guía. Una vez que entiendes el PR, tú decides si lo apruebas o dejas comentarios.
 
-## Lanzar a producción da menos miedo ahora
+## Las pruebas pasaban, y aun así estaba mal
 
-Hace unos años, un despliegue podía tomar medio día de verificaciones manuales, y aun así cruzábamos los dedos para que nada se rompiera.
+En uno de mis proyectos personales, la IA construyó una funcionalidad y las pruebas pasaban. Pero cuando la probé yo mismo, algo no estaba bien.
 
-Ahora tenemos CI/CD, *feature flags* y mejor monitoreo. Si un lanzamiento causa problemas, muchas veces puedes apagarlo con un *flag*. Las cosas todavía se rompen, pero puedes recuperarte mucho más rápido.
+Así que hice una prueba sencilla. Le di un caso en el que yo ya sabía la respuesta, y aun así se equivocó.
 
-Eso cambia cómo deberíamos pensar a la hora de construir. Procesos que antes eran lentos y arriesgados ahora son mucho más fáciles, y deberíamos aprovechar eso en lugar de ir siempre a lo seguro. No tengas miedo de ir más allá, probar ideas más grandes y construir cosas que antes dejabas para después. Hoy en día, muchos de los límites que nos frenan ya no son técnicos. Muchas veces, el mayor límite es nuestra propia imaginación.
+La IA había probado su propio trabajo con ejemplos limpios y perfectos, y las personas reales no son así. A la funcionalidad también le faltaba información que necesitaba para dar una buena respuesta.
+
+Después de eso, la IA encontró las causas y las arregló. Pero alguien tuvo que mirar una prueba que pasaba y decir: aquí está pasando algo que no es correcto. Eso se aprende con la experiencia.
 
 ## Prepárate para lo impredecible
 
