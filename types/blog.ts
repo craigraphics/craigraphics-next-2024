@@ -1,6 +1,7 @@
 export interface BlogPost {
   slug: string;
   title: string;
+  subtitle?: string;
   date: string;
   content: string;
   language: 'en' | 'es';

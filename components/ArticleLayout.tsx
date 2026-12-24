@@ -111,7 +111,12 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({ post }) => {
               <ShareButton title={post.title} url={url} />
             </div>
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-primary mb-8 mt-6 underline-heading">{post.title}</h1>
+          <h1 className={`text-4xl font-bold tracking-tight text-primary mt-6 underline-heading ${post.subtitle ? 'mb-4' : 'mb-8'}`}>{post.title}</h1>
+          {post.subtitle && (
+            <p className="text-xl sm:text-[1.35rem] font-medium leading-snug text-secondary mb-8">
+              {post.subtitle}
+            </p>
+          )}
           <div className="prose dark:prose-invert max-w-none [--tw-prose-body:hsl(var(--prose-body))] [--tw-prose-invert-body:hsl(var(--prose-body))] [--tw-prose-headings:hsl(var(--primary))] [--tw-prose-invert-headings:hsl(var(--primary))] [--tw-prose-bold:hsl(var(--prose-bold))] [--tw-prose-invert-bold:hsl(var(--prose-bold))] prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-h2:text-[1.5rem] prose-h2:leading-[1.3] prose-h2:mt-9 prose-h2:mb-3 prose-h3:text-[1.25rem] prose-h3:mt-7 prose-h3:mb-2 prose-p:text-[1.0625rem] prose-p:font-[450] prose-p:leading-[1.65] prose-p:my-4 prose-strong:font-semibold prose-a:text-secondary prose-a:underline-offset-4 prose-a:decoration-secondary/50 hover:prose-a:decoration-secondary prose-ul:list-disc prose-ul:my-4 prose-ol:list-decimal prose-ol:my-4 prose-li:text-[1.0625rem] prose-li:font-[450] prose-li:leading-[1.6] prose-li:my-1.5 prose-li:marker:text-muted-foreground prose-pre:bg-transparent prose-pre:p-0 prose-code:text-current mdx-content">
             <MDXRemote source={post.content} components={components} />
           </div>

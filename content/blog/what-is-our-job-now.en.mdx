@@ -1,0 +1,98 @@
+---
+title: "So what is our job now?"
+subtitle: "What I learned from a year of working with AI, and why I feel ready for the next one"
+date: "2026-12-23"
+readTime: "6 min read"
+author: "William Craig"
+tags: ["AI", "Software Engineering", "Software Architecture", "Developer Experience", "Engineering Culture", "Systems Thinking", "Productivity"]
+excerpt: "What I learned from a year of working with AI, and why I feel ready for the next one. AI writes code faster than we can, but fitting the puzzle together, asking the right questions, and owning the system is still our job."
+imagePosition: "left 65%"
+---
+
+The year is almost over, and I have been thinking about how much my work has changed. This is a small summary of what I learned this year working with AI.
+
+Most developers I know do not write code line by line anymore. The AI writes it, and it does it faster than we can.
+
+If that makes you uneasy, I understand. You spent years getting good at something, and now a tool does it in seconds. I find it scary and exciting at the same time.
+
+But we still have a job. Let me explain how I see it.
+
+## Building software is like a puzzle
+
+Today almost anyone can ask an AI for a website and get one that works and looks good.
+
+The AI is very good at making one piece of the puzzle. The problem is that a real application has hundreds of pieces, and somebody has to know how they fit together.
+
+Let's say your app takes payments. How do you protect the credit card data? Who has access to the admin panel? What happens when traffic spikes?
+
+The AI can help you with all of that, but you have to know to ask. Knowing what to ask is a big part of our job now.
+
+On one project, the AI was about to change a setting that looked simple. I stopped it and asked one question: who else is using this?
+
+It turned out that other people depended on it, and so did some automated tests. Changing it would have broken things for all of them, and nobody would have known why. After that one question, it was clear that we did not need to touch it at all.
+
+## The work starts before the code
+
+Before I ask the AI for anything, I need to know who will use this, what they need, and what the business wants.
+
+Then I have to choose, because you cannot have everything. An app with personal data from millions of people needs security first. A small new product may need to launch fast and learn. The AI can give you options, but somebody has to make the decision and own it.
+
+## Do not wait for someone to tell you
+
+If I had to pick one skill for a developer today, it would be being proactive.
+
+Sometimes the problem is a new feature. Sometimes it is an old system that needs to keep running. Either way, you find out who owns what, you talk to them, and you get things moving when you are stuck.
+
+In big companies, this matters even more. Security is serious, so you usually cannot just add a new tool or change a configuration. Somebody has to review it first.
+
+So you find the right team. You fill out the form. You send the email with your questions, and sometimes the answer sends you to another team. Little by little, you collect all the pieces.
+
+None of that is code, but the feature does not ship without it. The AI can help you write the email. You still have to know who needs to get it, and keep asking until it is done.
+
+## Give the AI the right context
+
+I usually start with one main AI session to plan the work. Then I split it into smaller pieces.
+
+For each piece, I try to give the AI exactly what it needs and only that. If you give it too little, it guesses. If you give it too much, the important part gets lost in the noise, and it can start making things up.
+
+Let's say you are fixing an error on the payment page. The AI needs the error, the code for that page, and how it is supposed to work. It does not need the whole project and every old task.
+
+I think of it like putting a car in the right lane. The AI is smart enough now to follow the road from there, but you have to put it in that lane first.
+
+## Teach the AI how you work
+
+It is also worth spending time on your setup: the settings, the plugins, and your own skills for the tasks you repeat every day.
+
+Code reviews are a good example. With AI, opening a PR is very easy, so now there are a lot more of them. Reviewing each one by hand takes time.
+
+A review skill can explain what the PR is trying to do and walk you through the critical changes. It can look for bugs, side effects and missing tests. It can also ask you questions, to make sure you really understand what is changing.
+
+It can even give you a verdict, but that is only a guide. Once you understand the PR, you decide if you approve it or leave comments.
+
+## Shipping is less scary now
+
+A few years ago, a deployment could take half a day of manual checks, and we still hoped nothing broke.
+
+Now we have CI/CD, feature flags and better monitoring. If a release causes trouble, you can often turn it off with a flag. Things still break, but you can recover much faster.
+
+That changes how we should think about building. Processes that used to be slow and risky are much easier now, and we should take advantage of that instead of playing it too safe. Do not be afraid to go further, try bigger ideas, and build things you used to put off. Right now, a lot of the limits holding us back are not technical anymore. Often, the biggest limit is our own imagination.
+
+## Be ready for the unpredictable
+
+Even with better tools, something will always break at some point. You cannot predict every failure, especially when systems grow and move faster.
+
+So I try to focus on keeping the system healthy and making sure I can monitor it at all times. Logs, metrics, and alerts are not an afterthought. When something goes wrong, I want to know right away and have enough visibility to understand why, instead of finding out from an angry user hours later.
+
+## Simple questions, learned the hard way
+
+Some of this may sound too simple. Ask who is using a setting. Talk to the right team. Give the AI only what it needs.
+
+But these things are not always obvious. We learned them over the years, by seeing what did not work and finding a better way. That is where best practices come from. "Who else is using this?" is an easy question to ask, but you have to know that you need to ask it.
+
+A developer who is just starting may not have that experience yet. The AI gives them code that looks right, and they do not know what could go wrong. By the time the problem shows up, it can be very hard to fix.
+
+That is why experience, and understanding systems and architecture, matter even more now. The AI can write the code, but it helps a lot more when the person using it knows what to ask.
+
+Next year is going to be different, and we do not even know how different. But I think I have the right tools to start with, and that is what matters.
+
+So to all my colleagues: I am excited about what comes next, and I hope you are too. People still need software that works, and making sure it does is still our job. Let's go build it.
