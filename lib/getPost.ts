@@ -52,7 +52,7 @@ export async function getPost(slug: string, locale: string): Promise<BlogPost | 
 
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(fileContents) as {
-    data: { title: string; date: string; readTime: string; author: string; tags: string[]; excerpt?: string; published?: boolean; imagePosition?: string };
+    data: { title: string; subtitle?: string; date: string; readTime: string; author: string; tags: string[]; excerpt?: string; published?: boolean; imagePosition?: string };
     content: string;
   };
 
@@ -67,6 +67,7 @@ export async function getPost(slug: string, locale: string): Promise<BlogPost | 
   return {
     slug,
     title: data.title,
+    subtitle: data.subtitle,
     date: data.date,
     excerpt: data.excerpt,
     content,
