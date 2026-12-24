@@ -27,9 +27,9 @@ Let's say your app takes payments. How do you protect the credit card data? Who 
 
 The AI can help you with all of that, but you have to know to ask. Knowing what to ask is a big part of our job now.
 
-On one project, the AI was about to change a setting that looked simple. I stopped it and asked one question: who else is using this?
+Now imagine the AI is about to change a setting that looks simple. Before you say yes, you need to understand the blast radius. Who else is using this? Where, and how? What breaks if it changes?
 
-It turned out that other people depended on it, and so did some automated tests. Changing it would have broken things for all of them, and nobody would have known why. After that one question, it was clear that we did not need to touch it at all.
+The AI can search the code, but it cannot always see everything around it. Maybe another team depends on that setting, and nobody wrote it down anywhere. That part is on you.
 
 ## The work starts before the code
 
@@ -51,9 +51,9 @@ None of that is code, but the feature does not ship without it. The AI can help 
 
 ## Give the AI the right context
 
-I usually start with one main AI session to plan the work. Then I split it into smaller pieces.
+I usually keep one main AI session to plan the work and keep track of everything. Then I open a smaller session for each task.
 
-For each piece, I try to give the AI exactly what it needs and only that. If you give it too little, it guesses. If you give it too much, the important part gets lost in the noise, and it can start making things up.
+Each one gets exactly what it needs and only that. If you give it too little, it guesses and can take the wrong path. If you give it too much, the important part gets lost in the noise, and it can start making things up. Finding the right amount is up to you.
 
 Let's say you are fixing an error on the payment page. The AI needs the error, the code for that page, and how it is supposed to work. It does not need the whole project and every old task.
 
@@ -63,19 +63,23 @@ I think of it like putting a car in the right lane. The AI is smart enough now t
 
 It is also worth spending time on your setup: the settings, the plugins, and your own skills for the tasks you repeat every day.
 
+But do not install everything you find. Plugins, MCPs and skills all take up space in the context, and it fills up very fast. Keep only the ones that really help you in your day-to-day work.
+
 Code reviews are a good example. With AI, opening a PR is very easy, so now there are a lot more of them. Reviewing each one by hand takes time.
 
 A review skill can explain what the PR is trying to do and walk you through the critical changes. It can look for bugs, side effects and missing tests. It can also ask you questions, to make sure you really understand what is changing.
 
 It can even give you a verdict, but that is only a guide. Once you understand the PR, you decide if you approve it or leave comments.
 
-## Shipping is less scary now
+## The tests passed, and it was still wrong
 
-A few years ago, a deployment could take half a day of manual checks, and we still hoped nothing broke.
+On one of my side projects, the AI built a feature and the tests passed. But when I tried it myself, something was not right.
 
-Now we have CI/CD, feature flags and better monitoring. If a release causes trouble, you can often turn it off with a flag. Things still break, but you can recover much faster.
+So I did a simple test. I gave it a case where I already knew the answer, and it still got it wrong.
 
-That changes how we should think about building. Processes that used to be slow and risky are much easier now, and we should take advantage of that instead of playing it too safe. Do not be afraid to go further, try bigger ideas, and build things you used to put off. Right now, a lot of the limits holding us back are not technical anymore. Often, the biggest limit is our own imagination.
+The AI had tested its own work with clean and perfect examples, and real people are not like that. The feature was also missing information that it needed to give a good answer.
+
+After that, the AI found the causes and fixed them. But somebody had to look at a passing test and say: there is something going on here that is not accurate. You learn that with experience.
 
 ## Be ready for the unpredictable
 
@@ -85,9 +89,9 @@ So I try to focus on keeping the system healthy and making sure I can monitor it
 
 ## Simple questions, learned the hard way
 
-Some of this may sound too simple. Ask who is using a setting. Talk to the right team. Give the AI only what it needs.
+Some of this may sound too simple. Check what a change could break. Talk to the right team. Give the AI only what it needs.
 
-But these things are not always obvious. We learned them over the years, by seeing what did not work and finding a better way. That is where best practices come from. "Who else is using this?" is an easy question to ask, but you have to know that you need to ask it.
+But these things are not always obvious. We learned them over the years, by seeing what did not work and finding a better way. That is where best practices come from. "What breaks if we change this?" is an easy question to ask, but you have to know that you need to ask it.
 
 A developer who is just starting may not have that experience yet. The AI gives them code that looks right, and they do not know what could go wrong. By the time the problem shows up, it can be very hard to fix.
 

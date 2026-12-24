@@ -27,9 +27,9 @@ Supongamos que tu aplicación recibe pagos. ¿Cómo proteges los datos de las ta
 
 La IA puede ayudarte con todo eso, pero tienes que saber preguntarlo. Saber qué preguntar es una gran parte de nuestro trabajo ahora.
 
-En un proyecto, la IA estaba a punto de cambiar una configuración que parecía sencilla. La detuve e hice una pregunta: ¿quién más está usando esto?
+Ahora imagina que la IA está a punto de cambiar una configuración que parece sencilla. Antes de decir que sí, tienes que entender el alcance del impacto. ¿Quién más está usando esto? ¿Dónde y cómo? ¿Qué se rompe si cambia?
 
-Resultó que otras personas dependían de ella, y también algunas pruebas automatizadas. Cambiarla habría roto cosas para todos ellos, y nadie habría sabido por qué. Después de esa sola pregunta, quedó claro que no necesitábamos tocarla en absoluto.
+La IA puede buscar en el código, pero no siempre puede ver todo lo que hay alrededor. Tal vez otro equipo depende de esa configuración y nadie lo dejó escrito en ningún lado. Esa parte te toca a ti.
 
 ## El trabajo empieza antes del código
 
@@ -51,9 +51,9 @@ Nada de eso es código, pero la funcionalidad no sale a producción sin eso. La 
 
 ## Dale a la IA el contexto adecuado
 
-Normalmente empiezo con una sesión principal de IA para planear el trabajo. Luego lo divido en piezas más pequeñas.
+Normalmente mantengo una sesión principal de IA para planear el trabajo y llevar el control de todo. Luego abro una sesión más pequeña para cada tarea.
 
-Para cada pieza, intento darle a la IA exactamente lo que necesita y solo eso. Si le das demasiado poco, adivina. Si le das demasiado, la parte importante se pierde entre el ruido y puede empezar a inventar cosas.
+Cada una recibe exactamente lo que necesita y solo eso. Si le das demasiado poco, adivina y puede tomar el camino equivocado. Si le das demasiado, la parte importante se pierde entre el ruido y puede empezar a inventar cosas. Encontrar la cantidad correcta depende de ti.
 
 Supongamos que estás arreglando un error en la página de pagos. La IA necesita el error, el código de esa página y cómo se supone que debe funcionar. No necesita todo el proyecto ni cada tarea vieja.
 
@@ -63,19 +63,23 @@ Lo veo como poner un auto en el carril correcto. La IA ya es lo suficientemente 
 
 También vale la pena dedicar tiempo a tu configuración: los ajustes, los plugins y tus propios *skills* para las tareas que repites todos los días.
 
+Pero no instales todo lo que encuentres. Los plugins, los MCPs y los *skills* ocupan espacio en el contexto, y se llena muy rápido. Quédate solo con los que de verdad te ayudan en tu trabajo diario.
+
 Las revisiones de código son un buen ejemplo. Con la IA, abrir un PR es muy fácil, así que ahora hay muchos más. Revisar cada uno a mano toma tiempo.
 
 Un *skill* de revisión puede explicar qué intenta hacer el PR y guiarte por los cambios críticos. Puede buscar bugs, efectos secundarios y pruebas faltantes. También puede hacerte preguntas para asegurarse de que realmente entiendes lo que está cambiando.
 
 Incluso puede darte un veredicto, pero eso es solo una guía. Una vez que entiendes el PR, tú decides si lo apruebas o dejas comentarios.
 
-## Lanzar a producción da menos miedo ahora
+## Las pruebas pasaban, y aun así estaba mal
 
-Hace unos años, un despliegue podía tomar medio día de verificaciones manuales, y aun así cruzábamos los dedos para que nada se rompiera.
+En uno de mis proyectos personales, la IA construyó una funcionalidad y las pruebas pasaban. Pero cuando la probé yo mismo, algo no estaba bien.
 
-Ahora tenemos CI/CD, *feature flags* y mejor monitoreo. Si un lanzamiento causa problemas, muchas veces puedes apagarlo con un *flag*. Las cosas todavía se rompen, pero puedes recuperarte mucho más rápido.
+Así que hice una prueba sencilla. Le di un caso en el que yo ya sabía la respuesta, y aun así se equivocó.
 
-Eso cambia cómo deberíamos pensar a la hora de construir. Procesos que antes eran lentos y arriesgados ahora son mucho más fáciles, y deberíamos aprovechar eso en lugar de ir siempre a lo seguro. No tengas miedo de ir más allá, probar ideas más grandes y construir cosas que antes dejabas para después. Hoy en día, muchos de los límites que nos frenan ya no son técnicos. Muchas veces, el mayor límite es nuestra propia imaginación.
+La IA había probado su propio trabajo con ejemplos limpios y perfectos, y las personas reales no son así. A la funcionalidad también le faltaba información que necesitaba para dar una buena respuesta.
+
+Después de eso, la IA encontró las causas y las arregló. Pero alguien tuvo que mirar una prueba que pasaba y decir: aquí está pasando algo que no es correcto. Eso se aprende con la experiencia.
 
 ## Prepárate para lo impredecible
 
@@ -85,9 +89,9 @@ Así que intento enfocarme en mantener el sistema sano y asegurarme de poder mon
 
 ## Preguntas simples, aprendidas a la mala
 
-Algo de esto puede sonar demasiado simple. Preguntar quién está usando una configuración. Hablar con el equipo correcto. Darle a la IA solo lo que necesita.
+Algo de esto puede sonar demasiado simple. Revisar qué podría romper un cambio. Hablar con el equipo correcto. Darle a la IA solo lo que necesita.
 
-Pero estas cosas no siempre son obvias. Las aprendimos a lo largo de los años, viendo lo que no funcionaba y encontrando una mejor manera. De ahí vienen las buenas prácticas. "¿Quién más está usando esto?" es una pregunta fácil de hacer, pero tienes que saber que necesitas hacerla.
+Pero estas cosas no siempre son obvias. Las aprendimos a lo largo de los años, viendo lo que no funcionaba y encontrando una mejor manera. De ahí vienen las buenas prácticas. "¿Qué se rompe si cambiamos esto?" es una pregunta fácil de hacer, pero tienes que saber que necesitas hacerla.
 
 Un desarrollador que recién empieza tal vez todavía no tenga esa experiencia. La IA le entrega código que se ve bien y no sabe qué podría salir mal. Para cuando el problema aparece, puede ser muy difícil de arreglar.
 
